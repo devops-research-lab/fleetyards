@@ -1,26 +1,17 @@
 name: Lint translations
-
 on:
-  push:
-    branches: ["l10n_main"]
-  workflow_dispatch:
-
+  push: null
+  workflow_dispatch: null
 jobs:
   js-setup:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: ./.github/workflows/js-setup-action
-
-  js-lint-fix:
-    needs: js-setup
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v4
-      - uses: ./.github/workflows/js-setup-action
-      - run: pnpm run lint:fix
-      - name: Commit changes
-        uses: EndBug/add-and-commit@v9
-        with:
-          message: "chore: lint translations"
-          add: "app/frontend/translations/*"
+    - uses: actions/checkout@v4
+    - uses: ./.github/workflows/js-setup-action
+    - uses: ./.github/workflows/js-setup-action
+    - run: pnpm run lint:fix
+    - name: Commit changes
+      uses: EndBug/add-and-commit@v9
+      with:
+        message: 'chore: lint translations'
+        add: app/frontend/translations/*
